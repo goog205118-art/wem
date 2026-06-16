@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "installCommand": "cd ../.. && npm install",
+  "buildCommand": "cd ../.. && npm --workspace packages/inventory-core run build && npm --workspace apps/web run build",
+  "outputDirectory": ".next"
+}

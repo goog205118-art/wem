@@ -1,0 +1,20 @@
+{
+  "name": "walmart-workbench",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Walmart workbench for inventory monitoring and task aggregation.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run dev",
+    "build": "npm --workspace packages/inventory-core run build && npm --workspace apps/api run build && npm --workspace apps/web run build",
+    "postinstall": "npm --workspace packages/inventory-core run build",
+    "typecheck": "npm --workspace packages/inventory-core run typecheck && npm --workspace apps/api run typecheck && npm --workspace apps/web run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
